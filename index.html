@@ -1334,7 +1334,7 @@ const T2 = {
       ]
     },
     {
-      id: 't2c4', label: 'Ciclo 4', sub: 'S1 · S2',
+      id: 't2c4', label: 'Ciclo 4', sub: 'S1 · S2 · S3',
       semanas: [
         {
           id: 't2c4s1', label: 'Semana 1', rango: '23 – 29 Noviembre · ATD',
@@ -1354,6 +1354,15 @@ const T2 = {
             { id: 't2c4s2mie', label: 'Miércoles 2/12', sub: 'Jerk + Deadlift + 2 AMRAP + Ring Muscle Up + 5K específico', carga: 'high', contenido: 't2-c4s2mie-content' },
             { id: 't2c4s2jue', label: 'Jueves 3/12', sub: 'Rest total (Grupo B) / Activación pre-competencia (Grupo A)', carga: 'med', contenido: 't2-c4s2jue-content' },
             { id: 't2c4s2vie', label: 'Viernes 4/12', sub: 'Squat Snatch + Front Squat + Progresión 100 C2B + Strongman', carga: 'high', contenido: 't2-c4s2vie-content' },
+            { id: 't2c4s2sab', label: 'Sábado 5/12', sub: 'Squat Clean 2RM + Habilidades + Row 1000 + 15-12-9', carga: 'high', contenido: 't2-c4s2sab-content' },
+          ]
+        },
+        {
+          id: 't2c4s3', label: 'Semana 3', rango: '7 – 13 Diciembre',
+          dias: [
+            { id: 't2c4s3lun', label: 'Lunes 7/12', sub: 'Snatch Oleaje + Back Squat/Strict Press + Tracción máxima + Row 2K', carga: 'high', contenido: 't2-c4s3lun-content' },
+            { id: 't2c4s3mar', label: 'Martes 8/12', sub: 'Hang Power Clean + Bench/Push Press + Strict HSPU + Strongman', carga: 'high', contenido: 't2-c4s3mar-content' },
+            { id: 't2c4s3mie', label: 'Miércoles 9/12', sub: 'Clean & Jerk + Deadlift + Ring Muscle Up + Strongman', carga: 'high', contenido: 't2-c4s3mie-content' },
           ]
         },
       ]
@@ -13079,6 +13088,559 @@ window.addEventListener('DOMContentLoaded', () => {
       </div>
       <div class="note-box" style="margin:0;">
         <strong>Descanso 2'</strong> entre series, o hasta sentirse completamente descansado.
+      </div>
+    </div>
+  </details>
+</template>
+
+<template id="t2-c4s3mar-content">
+  <div class="plan-header">
+    <div class="plan-day-label" style="color:var(--purple)">Martes 8/12 · Ciclo 4</div>
+    <div class="plan-title">2T 2026 — Semana 3</div>
+    <div class="plan-tags">
+      <span class="tag tag-oly">Hang Power Clean</span>
+      <span class="tag tag-str">Bench + Push Press</span>
+      <span class="tag tag-str">Strict HSPU</span>
+      <span class="tag tag-wod">Strongman</span>
+      <span class="tag tag-high">Carga Alta</span>
+    </div>
+  </div>
+
+  <div class="sub-label" style="color:var(--green)">Sesión 1</div>
+
+  <details class="block">
+    <summary><span class="block-icon" style="color:var(--text2)">🧘</span><div><div class="block-title">MOVILIDAD</div><div class="block-subtitle">Front Rack · 8 min</div></div><span class="block-chevron">▼</span></summary>
+    <div class="block-body">
+      <div class="ex-group">
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">Rutina guiada (8 min)</span><span class="ex-detail"><a href="https://www.youtube.com/watch?v=a8UzpY9li0U" target="_blank" rel="noopener" style="color:var(--green);">8 Min. Front Rack Mobility Routine — Julia Reppel</a></span></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="block">
+    <summary><span class="block-icon">⚡</span><div><div class="block-title">CALENTAMIENTO</div><div class="block-subtitle">Entrada + 2 Rondas</div></div><span class="block-chevron">▼</span></summary>
+    <div class="block-body">
+      <div class="ex-group">
+        <div class="ex-group-title">Entrada</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">3' Salto de soga suave + 2' Banded Tricep &amp; Lat Distraction en rack</span></div>
+      </div>
+      <div class="ex-group">
+        <div class="ex-group-title">2 Rondas</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">15 mts Crab Walk</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">10 Cuban Press con discos livianos</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">8 Goblet Squats con pausa de 2''</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">5 Tall Cleans + 5 Push Press + 5 Hang Power Clean</span><span class="ex-detail">Barra vacía</span></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="block">
+    <summary><span class="block-icon" style="color:var(--yellow)">⚡</span><div><div class="block-title">PLIOMETRÍA</div><div class="block-subtitle">4 series · Rest 60'' · Por nivel</div></div><span class="block-chevron">▼</span></summary>
+    <div class="block-body">
+      <div class="ex-group">
+        <div class="ex-group-title">Elite / RX</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">3 Medball Explosive Chest Throws</span><span class="ex-detail">Desde el suelo boca arriba, lanzando máximo vertical</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">3 Plyo Push-ups con máxima altura</span></div>
+      </div>
+      <div class="ex-group">
+        <div class="ex-group-title">Intermedio</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">4×4 Clap Push-ups en el suelo</span></div>
+      </div>
+      <div class="ex-group">
+        <div class="ex-group-title">Principiante</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">4×5 Incline Plyo Push-ups sobre cajón</span></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="block">
+    <summary><span class="block-icon" style="color:var(--green)">🏋️</span><div><div class="block-title">LEVANTAMIENTO OLÍMPICO · Hang Power Clean</div><div class="block-subtitle">Cada 2:00 × 6 series (12')</div></div><span class="block-chevron">▼</span></summary>
+    <div class="block-body">
+      <div class="ex-group">
+        <div class="ex-group-title">Cada 2:00 × 6 series — 1 Hang Power Clean</div>
+        <div class="complex-wrap"><div class="complex-list">
+          <div class="c-item"><span class="c-item-name">Arranque</span><span class="c-item-reps" style="color:var(--red)">80%</span></div>
+          <div class="c-item"><span class="c-item-name">Single pesado del día</span><span class="c-item-reps" style="color:var(--red)">88% – 95%</span></div>
+        </div></div>
+      </div>
+      <div class="note-box" style="margin:0;">Construyendo desde el 80% hasta un single pesado del día — <strong>TÉCNICO</strong>.</div>
+    </div>
+  </details>
+
+  <details class="block">
+    <summary><span class="block-icon" style="color:var(--green)">🏋️</span><div><div class="block-title">FUERZA BÁSICA · Bench Press + Push Press (Superserie)</div><div class="block-subtitle">4 × 2 · Rest 2:30</div></div><span class="block-chevron">▼</span></summary>
+    <div class="block-body">
+      <div class="ex-group">
+        <div class="complex-wrap"><div class="complex-list">
+          <div class="c-item"><span class="c-item-name">Bench Press 4×2</span><span class="c-item-reps" style="color:var(--red)">87% – 90%</span></div>
+          <div class="c-item"><span class="c-item-name">Push Press 4×2</span><span class="c-item-reps" style="color:var(--red)">86% – 88%</span></div>
+        </div></div>
+      </div>
+      <div class="note-box" style="margin:0;">Push Press desde rack. <strong>Rest 2:30</strong>.</div>
+    </div>
+  </details>
+
+  <details class="wod-block">
+    <summary><span class="block-icon" style="color:var(--blue)">🔁</span><div><div class="block-title">METCON</div><div class="block-subtitle">Por tiempo · Cap 10' · 21-15-9</div></div><span class="block-chevron">▼</span></summary>
+    <div class="wod-body">
+      <div class="ex-group">
+        <div class="ex-group-title">21 - 15 - 9 · Cap 10'</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">Cal Bike</span><span class="ex-detail">o 80 - 65 - 50 Double Unders</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">Dumbbell Thrusters</span><span class="ex-detail">2×30 / 22,5 kg · Scaled 2×22,5 / 15 kg</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">Box Jump Overs</span></div>
+      </div>
+    </div>
+  </details>
+
+  <div class="sub-label" style="color:var(--orange)">Sesión 2</div>
+
+  <details class="block">
+    <summary><span class="block-icon" style="color:var(--orange)">🤸</span><div><div class="block-title">ACOND. GIMNÁSTICO · Ritmo AMRAP 5' Strict HSPU</div><div class="block-subtitle">5 Intervalos de 45'' trabajo × 1:15 descanso</div></div><span class="block-chevron">▼</span></summary>
+    <div class="block-body">
+      <div class="ex-group">
+        <div class="ex-group-title">Elite / RX</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">Acumular repeticiones de Strict HSPU en series estratégicas</span><span class="ex-detail">Ej: bloques de 3-5 reps con micro-descansos de 5-8'' antes de llegar al fallo muscular</span></div>
+      </div>
+      <div class="note-box note-warn" style="margin:0 0 10px 0;">
+        <strong>Objetivo:</strong> encontrar la cadencia exacta sostenible para el <strong>AMRAP 5' del martes 22</strong>.
+      </div>
+      <div class="ex-group">
+        <div class="ex-group-title">Intermedio — 5 × (45'' on / 1:15 off)</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">HSPU Kipping con colchoneta</span></div>
+      </div>
+      <div class="ex-group">
+        <div class="ex-group-title">Scaled — 5 × (45'' on / 1:15 off)</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">HSPU Kipping con abmat</span></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="block">
+    <summary><span class="block-icon" style="color:var(--orange)">🧱</span><div><div class="block-title">STRONGMAN · EMOM 9'</div><div class="block-subtitle">Carries + Sandbag + GHD</div></div><span class="block-chevron">▼</span></summary>
+    <div class="block-body">
+      <div class="ex-group">
+        <div class="ex-group-title">EMOM 9'</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">Min 1: 40 mts Mixed Overhead / Farmer KB Carry</span><span class="ex-detail">20 mts por lado</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">Min 2: 5 Heavy Sandbag Cleans over shoulder</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">Min 3: 15 GHD Sit-ups</span></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="block">
+    <summary><span class="block-icon" style="color:var(--orange)">💪</span><div><div class="block-title">ACCESORIOS</div><div class="block-subtitle">3 series</div></div><span class="block-chevron">▼</span></summary>
+    <div class="block-body">
+      <div class="ex-group">
+        <div class="ex-group-title">3 series</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">10 JM Press o Close-Grip Dumbbell Press controlados</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">12/12 Side-Lying External Rotations livianas</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">15 Banded Tricep Extensions rápidas</span></div>
+      </div>
+    </div>
+  </details>
+</template>
+
+<template id="t2-c4s3mie-content">
+  <div class="plan-header">
+    <div class="plan-day-label" style="color:var(--purple)">Miércoles 9/12 · Ciclo 4</div>
+    <div class="plan-title">2T 2026 — Semana 3</div>
+    <div class="plan-tags">
+      <span class="tag tag-oly">Clean &amp; Jerk</span>
+      <span class="tag tag-str">Deadlift 86-88%</span>
+      <span class="tag tag-str">Ring Muscle Up</span>
+      <span class="tag tag-wod">Strongman</span>
+      <span class="tag tag-high">Carga Alta</span>
+    </div>
+  </div>
+
+  <div class="sub-label" style="color:var(--green)">Sesión 1</div>
+
+  <details class="block">
+    <summary><span class="block-icon">⚡</span><div><div class="block-title">CALENTAMIENTO</div><div class="block-subtitle">Entrada + 2 Rondas</div></div><span class="block-chevron">▼</span></summary>
+    <div class="block-body">
+      <div class="ex-group">
+        <div class="ex-group-title">Entrada</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">4' Trote suave o Remo</span><span class="ex-detail">+ movilidad de cadera (90/90 switches) y tobillos</span></div>
+      </div>
+      <div class="ex-group">
+        <div class="ex-group-title">2 Rondas</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">10 Banded Good Mornings</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">8/8 Single-Leg Glute Bridges</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">5 Clean Pulls + 5 Split Jerk Balances</span><span class="ex-detail">Barra vacía</span></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="block">
+    <summary><span class="block-icon" style="color:var(--yellow)">⚡</span><div><div class="block-title">PLIOMETRÍA</div><div class="block-subtitle">4 series · Rest 60'' · Por nivel</div></div><span class="block-chevron">▼</span></summary>
+    <div class="block-body">
+      <div class="ex-group">
+        <div class="ex-group-title">Elite / RX</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">4 Hurdle Hops continuos</span><span class="ex-detail">Vallas de 60/50 cm, mínimo tiempo de contacto</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">+ 10 mts de aceleración corriendo</span></div>
+      </div>
+      <div class="ex-group">
+        <div class="ex-group-title">Intermedio</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">4×3 Broad Jumps continuos</span></div>
+      </div>
+      <div class="ex-group">
+        <div class="ex-group-title">Principiante</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">4×8 Lateral Line Hops rápidos a dos pies</span></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="block">
+    <summary><span class="block-icon" style="color:var(--green)">🏋️</span><div><div class="block-title">LEVANTAMIENTO OLÍMPICO · Clean &amp; Jerk</div><div class="block-subtitle">Cada 2:15 × 5 series</div></div><span class="block-chevron">▼</span></summary>
+    <div class="block-body">
+      <div class="ex-group">
+        <div class="ex-group-title">Cada 2:15 × 5 series — 1 Squat Clean + 1 Split / Push Jerk</div>
+        <div class="complex-wrap"><div class="complex-list">
+          <div class="c-item"><span class="c-item-name">5×(1+1)</span><span class="c-item-reps" style="color:var(--red)">85% – 88%</span></div>
+        </div></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="block">
+    <summary><span class="block-icon" style="color:var(--green)">🏋️</span><div><div class="block-title">FUERZA BÁSICA · Deadlift</div><div class="block-subtitle">4 × 2 · Rest 3'</div></div><span class="block-chevron">▼</span></summary>
+    <div class="block-body">
+      <div class="ex-group">
+        <div class="complex-wrap"><div class="complex-list">
+          <div class="c-item"><span class="c-item-name">4×2</span><span class="c-item-reps" style="color:var(--red)">86% – 88%</span></div>
+        </div></div>
+      </div>
+      <div class="note-box" style="margin:0;"><strong>Reseteo completo en el suelo.</strong> Rest 3'.</div>
+    </div>
+  </details>
+
+  <details class="wod-block">
+    <summary><span class="block-icon" style="color:var(--blue)">🔁</span><div><div class="block-title">METCON</div><div class="block-subtitle">3 Rondas por tiempo · Cap 10' · Cargas ascendentes</div></div><span class="block-chevron">▼</span></summary>
+    <div class="wod-body">
+      <div class="ex-group">
+        <div class="ex-group-title">Cada ronda</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">Clean and Jerk</span><span class="ex-detail">R1: 10 reps (60/40 · 40/25) · R2: 8 reps (80/50 · 55/37,5) · R3: 6 reps (90/55 · 70/45)</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">10 Bar-Facing Burpees</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">25 Toes-to-Bar unbroken</span></div>
+      </div>
+      <div class="note-box note-warn" style="margin:0;">
+        <strong>Si cortás los T2B:</strong> sumás 5 reps de Bar Facing Burpees a la siguiente ronda.
+      </div>
+    </div>
+  </details>
+
+  <div class="sub-label" style="color:var(--orange)">Sesión 2</div>
+
+  <details class="block">
+    <summary><span class="block-icon" style="color:var(--orange)">🤸</span><div><div class="block-title">ACOND. GIMNÁSTICO</div><div class="block-subtitle">Ring Muscle Up · Por nivel</div></div><span class="block-chevron">▼</span></summary>
+    <div class="block-body">
+      <div class="ex-group">
+        <div class="ex-group-title">Elite — 3 Rondas · Rest 2:00 entre rondas</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">8-10 Ring Muscle Ups unbroken</span><span class="ex-detail">O 2 series de 4 con menos de 10'' de pausa</span></div>
+      </div>
+      <div class="ex-group">
+        <div class="ex-group-title">RX — 4 Rondas · Rest 1:30</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">3-5 Ring Muscle Ups</span><span class="ex-detail">O 6 Bar Muscle Ups</span></div>
+      </div>
+      <div class="ex-group">
+        <div class="ex-group-title">Intermedio — 4 Rondas</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">4 Jumping Ring Muscle Ups controlados + 6 Ring Dips estrictos</span></div>
+      </div>
+      <div class="ex-group">
+        <div class="ex-group-title">Scaled — 4 Rondas</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">8 Chest-to-Ring Rows explosivos + 8 Push-ups en paralelas o cajón</span></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="wod-block">
+    <summary><span class="block-icon" style="color:var(--orange)">🧱</span><div><div class="block-title">METCON STRONGMAN</div><div class="block-subtitle">3 series · Rest 90''</div></div><span class="block-chevron">▼</span></summary>
+    <div class="wod-body">
+      <div class="ex-group">
+        <div class="ex-group-title">3 series</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">20 mts Heavy Yoke Carry</span><span class="ex-detail">O Sandbag Bear Hug Carry lo más pesado que puedas</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">15 mts Sled Pull hacia atrás agarrando la soga</span><span class="ex-detail">Sin tirar con brazos, sólo caminar · PESADO, que apenas puedas mover el sled</span></div>
+      </div>
+      <div class="note-box" style="margin:0;"><strong>Rest 90''</strong> entre series.</div>
+    </div>
+  </details>
+
+  <details class="block">
+    <summary><span class="block-icon" style="color:var(--orange)">💪</span><div><div class="block-title">ACCESORIOS</div><div class="block-subtitle">3 series</div></div><span class="block-chevron">▼</span></summary>
+    <div class="block-body">
+      <div class="ex-group">
+        <div class="ex-group-title">3 series</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">10 Nordic Hamstring Negatives</span><span class="ex-detail">O Sliding Leg Curls</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">20'' Hollow Body Hold con disco liviano</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">20 Banded Finger Extensions</span></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="block">
+    <summary><span class="block-icon" style="color:var(--text2)">🧘</span><div><div class="block-title">MOVILIDAD</div><div class="block-subtitle">Piernas · 15 min</div></div><span class="block-chevron">▼</span></summary>
+    <div class="block-body">
+      <div class="ex-group">
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">Rutina guiada (15 min)</span><span class="ex-detail"><a href="https://www.youtube.com/watch?v=yMNLa17g9uc" target="_blank" rel="noopener" style="color:var(--green);">15 Min. Leg Stretch · Post Run Stretch — Mady Morrison</a></span></div>
+      </div>
+    </div>
+  </details>
+</template>
+
+<template id="t2-c4s2sab-content">
+  <div class="plan-header">
+    <div class="plan-day-label" style="color:var(--purple)">Sábado 5/12 · Ciclo 4</div>
+    <div class="plan-title">2T 2026 — Semana 2 · ATD</div>
+    <div class="plan-tags">
+      <span class="tag tag-oly">Squat Clean 2RM</span>
+      <span class="tag tag-str">Habilidades</span>
+      <span class="tag tag-wod">Row + 15-12-9</span>
+      <span class="tag tag-high">Carga Alta</span>
+      <span class="tag" style="background:rgba(100,100,100,.15); color:var(--text2);">Sesión Única</span>
+    </div>
+  </div>
+
+  <details class="block">
+    <summary><span class="block-icon">⚡</span><div><div class="block-title">CALENTAMIENTO</div><div class="block-subtitle">Entrada + 2 Rondas</div></div><span class="block-chevron">▼</span></summary>
+    <div class="block-body">
+      <div class="ex-group">
+        <div class="ex-group-title">Entrada</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">4' Mix de Remo y Bike + 2' Movilidad dinámica de cadera</span></div>
+      </div>
+      <div class="ex-group">
+        <div class="ex-group-title">2 Rondas</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">10 Inchworms</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">10 Cossack Squats</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">6 Front Rack Lunges + 4 Hang Squat Cleans + 4 Push Jerks</span><span class="ex-detail">Barra vacía</span></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="block">
+    <summary><span class="block-icon" style="color:var(--yellow)">⚡</span><div><div class="block-title">PLIOMETRÍA</div><div class="block-subtitle">3 series</div></div><span class="block-chevron">▼</span></summary>
+    <div class="block-body">
+      <div class="ex-group">
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">4 Medball Rotational Scoop Throws</span><span class="ex-detail">2 por lado</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">3 Medball Overhead Slams explosivos</span><span class="ex-detail">9 / 6 kg</span></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="block">
+    <summary><span class="block-icon" style="color:var(--green)">🏋️</span><div><div class="block-title">LEVANTAMIENTO OLÍMPICO · Squat Clean</div><div class="block-subtitle">12' para construir a un 2RM pesado técnico</div></div><span class="block-chevron">▼</span></summary>
+    <div class="block-body">
+      <div class="ex-group">
+        <div class="complex-wrap"><div class="complex-list">
+          <div class="c-item"><span class="c-item-name">2RM técnico del día</span><span class="c-item-reps" style="color:var(--red)">85% – 88%</span></div>
+        </div></div>
+      </div>
+      <div class="note-box" style="margin:0;">
+        En 12 minutos construir a un <strong>2RM pesado técnico</strong> de Squat Clean, sin llegar al fallo (<strong>RIR 1</strong>).
+      </div>
+    </div>
+  </details>
+
+  <details class="block">
+    <summary><span class="block-icon" style="color:var(--orange)">🤸</span><div><div class="block-title">ACOND. GIMNÁSTICO</div><div class="block-subtitle">3 Rondas de Calidad</div></div><span class="block-chevron">▼</span></summary>
+    <div class="block-body">
+      <div class="ex-group">
+        <div class="ex-group-title">3 Rondas de Calidad</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">15 mts Handstand Walk con 180° o 360° si es posible</span><span class="ex-detail">o 10 mts HSW · o 4 Wall Walks</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">16 Pistols alternados</span><span class="ex-detail">o pistols al cajón</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">20'' L-Sit Hold en anillas</span></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="wod-block">
+    <summary><span class="block-icon" style="color:var(--blue)">🔁</span><div><div class="block-title">METCON</div><div class="block-subtitle">Por tiempo · Cap 16'</div></div><span class="block-chevron">▼</span></summary>
+    <div class="wod-body">
+      <div class="ex-group">
+        <div class="ex-group-title">Buy-in</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">1000 mts Row</span><span class="ex-detail">A ritmo de 2K + 4''</span></div>
+      </div>
+      <div class="ex-group">
+        <div class="ex-group-title">Después, 15 - 12 - 9</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">Thrusters</span><span class="ex-detail">45 / 30 kg · Scaled 40 / 25 kg</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">Chest-to-Bar / Pull Ups</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">Burpees Over the Bar</span></div>
+      </div>
+    </div>
+  </details>
+</template>
+
+<template id="t2-c4s3lun-content">
+  <div class="plan-header">
+    <div class="plan-day-label" style="color:var(--purple)">Lunes 7/12 · Ciclo 4</div>
+    <div class="plan-title">2T 2026 — Semana 3</div>
+    <div class="plan-tags">
+      <span class="tag tag-oly">Snatch Oleaje</span>
+      <span class="tag tag-str">Back Squat + Strict Press</span>
+      <span class="tag tag-str">Tracción máxima</span>
+      <span class="tag tag-wod">Row 2K</span>
+      <span class="tag tag-high">Carga Alta</span>
+    </div>
+  </div>
+
+  <div class="sub-label" style="color:var(--green)">Sesión 1</div>
+
+  <details class="block">
+    <summary><span class="block-icon" style="color:var(--text2)">🧘</span><div><div class="block-title">MOVILIDAD</div><div class="block-subtitle">Hombros · 10 min</div></div><span class="block-chevron">▼</span></summary>
+    <div class="block-body">
+      <div class="ex-group">
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">Rutina guiada (10 min)</span><span class="ex-detail"><a href="https://www.youtube.com/watch?v=TD6pFqTXg7w" target="_blank" rel="noopener" style="color:var(--green);">10 Minute Daily Shoulder Mobility Routine — Move With Mike</a></span></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="block">
+    <summary><span class="block-icon">⚡</span><div><div class="block-title">CALENTAMIENTO</div><div class="block-subtitle">Entrada + 3 Rondas</div></div><span class="block-chevron">▼</span></summary>
+    <div class="block-body">
+      <div class="ex-group">
+        <div class="ex-group-title">Entrada</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">4' C2 Bike</span><span class="ex-detail">Subiendo intensidad en los últimos 60''</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">2' Goblet Squat con Kettlebell liviana</span></div>
+      </div>
+      <div class="ex-group">
+        <div class="ex-group-title">3 Rondas</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">10 Banded Face Pulls</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">8/8 World's Greatest Stretch</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">6 Snatch Pulls + 6 Tall Snatches + 4 Overhead Squats</span><span class="ex-detail">Barra vacía</span></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="block">
+    <summary><span class="block-icon" style="color:var(--yellow)">⚡</span><div><div class="block-title">PLIOMETRÍA</div><div class="block-subtitle">4 series · Rest 60'' · Por nivel</div></div><span class="block-chevron">▼</span></summary>
+    <div class="block-body">
+      <div class="ex-group">
+        <div class="ex-group-title">Elite / RX</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">4×2 Weighted Countermovement Jumps con mancuernas livianas</span><span class="ex-detail">10-15% del peso corporal · soltando o manteniendo, máxima velocidad vertical</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">O 4×3 Depth Jumps desde 50/40 cm a máxima altura</span></div>
+      </div>
+      <div class="ex-group">
+        <div class="ex-group-title">Intermedio</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">4×3 Seated Box Jumps buscando máxima altura explosiva</span></div>
+      </div>
+      <div class="ex-group">
+        <div class="ex-group-title">Principiante</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">4×4 Snap Downs a salto vertical controlado</span></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="block">
+    <summary><span class="block-icon" style="color:var(--green)">🏋️</span><div><div class="block-title">LEVANTAMIENTO OLÍMPICO · Power Snatch + Squat Snatch</div><div class="block-subtitle">Oleaje · Rest 90''-2'</div></div><span class="block-chevron">▼</span></summary>
+    <div class="block-body">
+      <div class="ex-group">
+        <div class="ex-group-title">Ola 1 — Power Snatch</div>
+        <div class="complex-wrap"><div class="complex-list">
+          <div class="c-item"><span class="c-item-name">2 reps</span><span class="c-item-reps" style="color:var(--orange)">78%</span></div>
+          <div class="c-item"><span class="c-item-name">1 rep</span><span class="c-item-reps" style="color:var(--red)">83%</span></div>
+          <div class="c-item"><span class="c-item-name">1 rep</span><span class="c-item-reps" style="color:var(--red)">88%</span></div>
+        </div></div>
+      </div>
+      <div class="ex-group">
+        <div class="ex-group-title">Ola 2 — Squat Snatch</div>
+        <div class="complex-wrap"><div class="complex-list">
+          <div class="c-item"><span class="c-item-name">1 rep</span><span class="c-item-reps" style="color:var(--red)">82%</span></div>
+          <div class="c-item"><span class="c-item-name">1 rep</span><span class="c-item-reps" style="color:var(--red)">86%</span></div>
+          <div class="c-item"><span class="c-item-name">1 rep</span><span class="c-item-reps" style="color:var(--red)">90%</span></div>
+        </div></div>
+      </div>
+      <div class="note-box" style="margin:0;"><strong>Rest 90'' - 2'</strong> entre series.</div>
+    </div>
+  </details>
+
+  <details class="block">
+    <summary><span class="block-icon" style="color:var(--green)">🏋️</span><div><div class="block-title">FUERZA BÁSICA · Back Squat + Strict Press (Superserie)</div><div class="block-subtitle">4 × 2 · Rest 2:30 entre series</div></div><span class="block-chevron">▼</span></summary>
+    <div class="block-body">
+      <div class="ex-group">
+        <div class="complex-wrap"><div class="complex-list">
+          <div class="c-item"><span class="c-item-name">Back Squat 4×2</span><span class="c-item-reps" style="color:var(--red)">86% – 88%</span></div>
+          <div class="c-item"><span class="c-item-name">Strict Press 4×2</span><span class="c-item-reps" style="color:var(--red)">85% – 88%</span></div>
+        </div></div>
+      </div>
+      <div class="note-box" style="margin:0;">
+        Back Squat con <strong>tempo 2-0-X-1</strong>. Descanso 2:30 entre series.
+      </div>
+    </div>
+  </details>
+
+  <details class="wod-block">
+    <summary><span class="block-icon" style="color:var(--blue)">🔁</span><div><div class="block-title">METCON</div><div class="block-subtitle">4 Intervalos de 2:00 trabajo × 1:30 descanso</div></div><span class="block-chevron">▼</span></summary>
+    <div class="wod-body">
+      <div class="ex-group">
+        <div class="ex-group-title">Cada intervalo</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">15 / 12 Cal Row Erg</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">Hang Power Snatches</span><span class="ex-detail">15 - 12 - 9 - 6 según la ronda</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">Max Double Unders en el tiempo restante</span><span class="ex-detail">O Crossovers dobles si salen</span></div>
+      </div>
+      <div class="note-box note-warn" style="margin:0;">
+        <strong>Peso para los snatch:</strong><br>
+        R1 — 50 / 35 kg · Scaled 40 / 25 kg<br>
+        R2 — 60 / 40 kg · Scaled 50 / 35 kg<br>
+        R3 — 70 / 45 kg · Scaled 60 / 40 kg<br>
+        R4 — 80 / 50 kg · Scaled 70 / 45 kg
+      </div>
+    </div>
+  </details>
+
+  <div class="sub-label" style="color:var(--orange)">Sesión 2</div>
+
+  <details class="block">
+    <summary><span class="block-icon" style="color:var(--orange)">🤸</span><div><div class="block-title">FUERZA GIMNÁSTICA · Tracción Máxima y Agarre</div><div class="block-subtitle">Por nivel</div></div><span class="block-chevron">▼</span></summary>
+    <div class="block-body">
+      <div class="ex-group">
+        <div class="ex-group-title">Elite / RX</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">5×2-3 Strict Pull-ups muy pesados con lastre</span><span class="ex-detail">RIR 1-2, pecho a la barra · Rest 2:30</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">2 series de Dead Hang al 80% de tu máximo</span><span class="ex-detail">Agarre prono, barra lisa, sin calleras · Rest 3'</span></div>
+      </div>
+      <div class="ex-group">
+        <div class="ex-group-title">Intermedio</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">5×3-4 Strict Pull-ups</span><span class="ex-detail">Lastre para RIR 2 o peso corporal</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">2×45'' Dead Hang</span></div>
+      </div>
+      <div class="ex-group">
+        <div class="ex-group-title">Scaled</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">4×6 Ring Rows con pausa de 2'' arriba</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">2×30'' Dead Hang</span><span class="ex-detail">O con pies asistidos</span></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="wod-block">
+    <summary><span class="block-icon" style="color:var(--blue)">🚣</span><div><div class="block-title">CAPACIDAD AERÓBICA</div><div class="block-subtitle">Row al ritmo objetivo de 2K · Rest 2:00</div></div><span class="block-chevron">▼</span></summary>
+    <div class="wod-body">
+      <div class="ex-group">
+        <div class="ex-group-title">Elite / RX</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">4 × 750 mts Row exactamente al ritmo objetivo de tu 2K</span><span class="ex-detail">Split negativo en la última pasada si hay margen · descanso 2:00</span></div>
+      </div>
+      <div class="ex-group">
+        <div class="ex-group-title">Intermedio</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">4 × 500 mts Row al ritmo objetivo de 2K</span><span class="ex-detail">Rest 2:00</span></div>
+      </div>
+      <div class="ex-group">
+        <div class="ex-group-title">Scaled</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">4 × 400 mts Row a ritmo sostenido fuerte</span><span class="ex-detail">Rest 2:00</span></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="block">
+    <summary><span class="block-icon" style="color:var(--orange)">💪</span><div><div class="block-title">ACCESORIOS</div><div class="block-subtitle">4 series · Por nivel</div></div><span class="block-chevron">▼</span></summary>
+    <div class="block-body">
+      <div class="ex-group">
+        <div class="ex-group-title">Elite / RX — 4 series</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">20-25'' L-Sit Hold en suelo o paralelas</span><span class="ex-detail">Piernas bloqueadas</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">10/10 Single-Leg Seated Compression Lifts</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">15 Banded Pull Aparts en supinación</span></div>
+      </div>
+      <div class="ex-group">
+        <div class="ex-group-title">Intermedio / Principiante — 4 series</div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">20'' Tuck L-Sit Hold</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">12 Seated Pike Lifts</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">15 Banded Pull Aparts</span></div>
       </div>
     </div>
   </details>
