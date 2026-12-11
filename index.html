@@ -353,6 +353,13 @@
     .ciclo-option.active { background: rgba(184,240,74,.08); }
     .ciclo-option .day-btn-name { font-family:"Bebas Neue",sans-serif; font-size:15px; letter-spacing:1px; color:var(--text); line-height:1; margin-bottom:1px; }
     .ciclo-option .day-btn-sub { font-size:11px; color:var(--text2); }
+    .sem-static {
+      display:flex; align-items:center; gap:10px; width:100%; position:relative;
+      background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 14px; margin-bottom:12px;
+    }
+    .sem-static::before { content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--blue); border-radius:10px 0 0 10px; }
+    .sem-static .day-btn-name { font-family:"Bebas Neue",sans-serif; font-size:15px; letter-spacing:1px; color:var(--text); line-height:1; margin-bottom:1px; }
+    .sem-static .day-btn-sub { font-size:11px; color:var(--text2); }
     .ex-link { color:var(--blue); text-decoration:underline; text-underline-offset:2px; }
     a.ex-link:hover { color:var(--green); }
     .sem-dropdown .ciclo-dropdown-btn::before { background:var(--blue); }
@@ -1500,6 +1507,18 @@ function renderContent() {
   // Selector desplegable de semanas
   const semBtns = document.getElementById('bwp-sem-btns');
   const semActiva = mes.semanas.find(s => s.id === activeSem);
+
+  // Con una sola semana no hay nada que elegir: mostramos sólo el título
+  if (mes.semanas.length === 1) {
+    semBtns.innerHTML = `
+      <div class="sem-static">
+        <div class="day-dot" style="background:var(--blue); flex-shrink:0;"></div>
+        <div class="day-btn-info">
+          <div class="day-btn-name">${semActiva ? semActiva.label : '—'}</div>
+          <div class="day-btn-sub">${semActiva ? semActiva.rango : ''}</div>
+        </div>
+      </div>`;
+  } else {
   semBtns.innerHTML = `
     <div class="ciclo-dropdown sem-dropdown" id="sem-dropdown">
       <button class="ciclo-dropdown-btn" id="sem-dropdown-btn" onclick="toggleSemDropdown(event)">
@@ -1522,6 +1541,7 @@ function renderContent() {
           </button>`).join('')}
       </div>
     </div>`;
+  }
 
   const sem = mes.semanas.find(s => s.id === activeSem);
   const dayBtns = document.getElementById('bwp-day-btns');
@@ -13528,7 +13548,7 @@ window.addEventListener('DOMContentLoaded', () => {
       </div>
       <div class="ex-group">
         <div class="ex-group-title">2) Bloque · ×2</div>
-        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">10/10 (2:2) <a href="https://www.youtube.com/shorts/16i8vnp50AQ" target="_blank" rel="noopener" class="ex-link">Stack Squat</a></span><span class="ex-detail">Sólo rodilla apoyo y ejecuto la flexión con la otra</span></div>
+        <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">10/10 (2:2) <a href="https://www.youtube.com/shorts/16i8vnp50AQ" target="_blank" rel="noopener" class="ex-link">Stork Squat</a></span><span class="ex-detail">Sólo rodilla apoyo y ejecuto la flexión con la otra</span></div>
         <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">10 (1:1) <a href="https://www.youtube.com/watch?v=3J74DjN3pDA" target="_blank" rel="noopener" class="ex-link">Snow Angels</a></span><span class="ex-detail">Buena apertura, brazos alineados al tronco en plano frontal</span></div>
         <div class="ex-item"><div class="ex-bullet"></div><span class="ex-name">8/8 (1:3) <a href="https://www.youtube.com/shorts/3oLwKhTAehg" target="_blank" rel="noopener" class="ex-link">Step Up on Plate Banded</a></span><span class="ex-detail">Bajo en 3'' y subo en 1''</span></div>
       </div>
