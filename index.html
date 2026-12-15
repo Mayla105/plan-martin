@@ -237,6 +237,7 @@
     .rm-bar input:focus { outline:none; border-color:var(--green); }
     .rm-bar .rm-clear { background:none; border:none; color:var(--muted); font-size:11px; cursor:pointer; text-decoration:underline; padding:0; }
     .rm-bar .rm-clear:hover { color:var(--text); }
+    .rm-bar .rm-origen { font-size:10px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .log-bar { margin:10px 16px 2px; padding:10px 12px; background:var(--surface2); border:1px solid var(--border); border-radius:8px; }
     .log-bar-head { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
     .log-bar-head label { font-size:10px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.8px; }
@@ -1721,28 +1722,101 @@ function initRMCalculators(container) {
     const title = titleEl ? titleEl.textContent.trim() : 'RM';
     const key = 'rm_' + title.replace(/\s+/g, '_');
 
+    const auto = buscarRMdePestana(title, block);
+
     const bar = document.createElement('div');
     bar.className = 'rm-bar';
-    bar.innerHTML = `<label>RM (kg)</label><input type="number" step="0.5" min="0" placeholder="0" class="rm-input"><button type="button" class="rm-clear">borrar</button>`;
+    bar.innerHTML = `<label>RM (kg)</label><input type="number" step="0.5" min="0" placeholder="0" class="rm-input"><button type="button" class="rm-clear">borrar</button><span class="rm-origen"></span>`;
     wrap.parentElement.insertBefore(bar, wrap);
 
     const input = bar.querySelector('.rm-input');
     const clearBtn = bar.querySelector('.rm-clear');
+    const origen = bar.querySelector('.rm-origen');
 
-    const saved = localStorage.getItem(key);
-    if (saved) { input.value = saved; applyRM(items, saved); }
+    const mostrarOrigen = (usandoAuto) => {
+      if (usandoAuto && auto) origen.textContent = '← de tu RM: ' + auto.nombre;
+      else if (auto) origen.textContent = 'manual (RM: ' + auto.nombre + ' = ' + auto.valor + ')';
+      else origen.textContent = '';
+    };
+
+    const aplicarAuto = () => {
+      if (!auto) { input.value = ''; applyRM(items, ''); mostrarOrigen(false); return; }
+      input.value = auto.valor;
+      applyRM(items, auto.valor);
+      mostrarOrigen(true);
+    };
+
+    let saved = null;
+    try { saved = localStorage.getItem(key); } catch (e) {}
+
+    if (saved) {
+      input.value = saved;
+      applyRM(items, saved);
+      mostrarOrigen(false);
+    } else {
+      aplicarAuto();
+    }
 
     input.addEventListener('input', () => {
-      if (input.value) localStorage.setItem(key, input.value); else localStorage.removeItem(key);
+      try {
+        if (input.value) localStorage.setItem(key, input.value); else localStorage.removeItem(key);
+      } catch (e) {}
       applyRM(items, input.value);
+      mostrarOrigen(false);
     });
 
     clearBtn.addEventListener('click', () => {
-      input.value = '';
-      localStorage.removeItem(key);
-      applyRM(items, '');
+      try { localStorage.removeItem(key); } catch (e) {}
+      aplicarAuto();
     });
   });
+}
+
+// ── Busca en la pestaña RM el levantamiento que corresponde al título del bloque ──
+const RM_ALIAS = [
+  ['overhead squat', 'Overhead Squat'], ['back squat', 'Back Squat'], ['front squat', 'Front Squat'],
+  ['power snatch', 'Power Snatch'], ['squat snatch', 'Squat Snatch'],
+  ['power clean', 'Power Clean'], ['squat clean', 'Squat Clean'],
+  ['bench press', 'Bench Press'], ['push press', 'Push Press'],
+  ['strict press', 'Strict Press'], ['press estricto', 'Strict Press'],
+  ['split jerk', 'Split Jerk'], ['push jerk', 'Push Jerk'],
+  ['deadlift', 'Deadlift'],
+  ['clean & jerk', 'Squat Clean'], ['clean and jerk', 'Squat Clean'], ['clean y jerk', 'Squat Clean'],
+  ['snatch', 'Squat Snatch'], ['clean', 'Squat Clean'], ['jerk', 'Split Jerk']
+];
+
+function primerAlias(texto) {
+  const t = (texto || '').toLowerCase();
+  let mejor = null;
+  RM_ALIAS.forEach(([alias, nombre]) => {
+    const pos = t.indexOf(alias);
+    if (pos === -1) return;
+    // El que aparece primero en el texto; a igual posición, el alias más largo
+    if (!mejor || pos < mejor.pos || (pos === mejor.pos && alias.length > mejor.alias.length)) {
+      mejor = { pos, alias, nombre };
+    }
+  });
+  return mejor;
+}
+
+function buscarRMdePestana(titulo, block) {
+  // 1) El título manda
+  let mejor = primerAlias(titulo);
+
+  // 2) Si el título es genérico, buscamos el levantamiento dentro del bloque
+  if (!mejor && block) {
+    const partes = [];
+    block.querySelectorAll('.block-subtitle, .ex-group-title, .ex-name, .c-item-name, .note-box')
+      .forEach(el => partes.push(el.textContent));
+    mejor = primerAlias(partes.join(' · '));
+  }
+
+  if (!mejor) return null;
+  let dato = {};
+  try { dato = JSON.parse(localStorage.getItem(rmKey(mejor.nombre)) || '{}'); } catch (e) {}
+  const valor = parseFloat(dato.v);
+  if (!valor || valor <= 0) return null;
+  return { nombre: mejor.nombre, valor: dato.v };
 }
 
 // ── Registro de pesos: campo para anotar con cuánto hiciste el ejercicio ese día ──
