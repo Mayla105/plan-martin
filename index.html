@@ -360,6 +360,22 @@
     .sem-static::before { content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--blue); border-radius:10px 0 0 10px; }
     .sem-static .day-btn-name { font-family:"Bebas Neue",sans-serif; font-size:15px; letter-spacing:1px; color:var(--text); line-height:1; margin-bottom:1px; }
     .sem-static .day-btn-sub { font-size:11px; color:var(--text2); }
+    .rm-page-note { font-size:12px; color:var(--text2); background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px 14px; margin-bottom:14px; line-height:1.5; }
+    .rm-group-title { font-family:"Bebas Neue",sans-serif; font-size:16px; letter-spacing:1.5px; color:var(--green); margin:18px 0 8px; }
+    .rm-row { display:grid; grid-template-columns:1fr 92px 120px; gap:8px; align-items:center;
+      background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:8px 12px; margin-bottom:6px; }
+    .rm-row-name { font-size:13px; font-weight:600; color:var(--text); }
+    .rm-row-unit { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; display:block; font-weight:400; }
+    .rm-row input { background:var(--surface2); border:1px solid var(--border); border-radius:6px; color:var(--text);
+      font-size:13px; font-weight:700; padding:7px 8px; text-align:center; width:100%; box-sizing:border-box; }
+    .rm-row input.rm-date { font-weight:400; font-size:11px; color:var(--text2); }
+    .rm-row input:focus { outline:none; border-color:var(--green); }
+    .rm-row.saved { border-color:rgba(184,240,74,.35); }
+    .rm-foot { display:flex; gap:10px; align-items:center; margin-top:18px; }
+    .rm-foot button { background:none; border:1px solid var(--border); color:var(--muted); border-radius:6px;
+      font-size:11px; padding:7px 12px; cursor:pointer; }
+    .rm-foot button:hover { color:var(--text); border-color:#333; }
+    @media (max-width:600px) { .rm-row { grid-template-columns:1fr 72px 104px; } }
     .ex-link { color:var(--blue); text-decoration:underline; text-underline-offset:2px; }
     a.ex-link:hover { color:var(--green); }
     .sem-dropdown .ciclo-dropdown-btn::before { background:var(--blue); }
@@ -425,6 +441,7 @@
   <div class="plan-tabs">
     <button class="plan-tab-btn" data-plan="t2"  id="tab-t2"  onclick="switchPlan('t2')">2T</button>
     <button class="plan-tab-btn" data-plan="mov" id="tab-mov" onclick="switchPlan('mov')">Movilidad</button>
+    <button class="plan-tab-btn" data-plan="rm"  id="tab-rm"  onclick="switchPlan('rm')">RM</button>
   </div>
 </div>
 
@@ -890,6 +907,14 @@
 
   </main>
 
+
+  <!-- ══════════════ REGISTRO DE RM ══════════════ -->
+  <div style="grid-column:1/-1; display:none; padding:0 4px;" id="rm-root">
+    <div class="rm-page-note">
+      Anotá tus marcas acá y quedan guardadas en este dispositivo. Los <strong>kg de los levantamientos</strong> son los que usás en la casilla de RM de cada bloque de la plani.
+    </div>
+    <div id="rm-panel"></div>
+  </div>
 
   <!-- ══════════════ BLACK WEEK PROJECT ══════════════ -->
   <div class="bwp-plan" style="grid-column:1/-1; display:none;" id="bwp-root">
@@ -1409,7 +1434,81 @@ const MOV = {
 };
 
 const PLANES = { t2: T2, mov: MOV };
-const PLAN_LABELS = { t2: '2T', mov: 'Movilidad' };
+const PLAN_LABELS = { t2: '2T', mov: 'Movilidad', rm: 'RM' };
+
+// ── Registro de marcas personales ──
+const RM_GRUPOS = [
+  { titulo: 'Levantamiento Olímpico', unidad: 'kg', items: [
+    'Power Snatch', 'Squat Snatch', 'Power Clean', 'Squat Clean', 'Split Jerk', 'Push Jerk'
+  ]},
+  { titulo: 'Fuerza Básica', unidad: 'kg', items: [
+    'Back Squat', 'Front Squat', 'Overhead Squat', 'Deadlift', 'Strict Press', 'Push Press', 'Bench Press'
+  ]},
+  { titulo: 'Gimnasia y Core', unidad: '', items: [
+    { nombre: 'Max Reps Strict HSPU (5\')', unidad: 'reps' },
+    { nombre: 'Max Reps Strict Pull Ups', unidad: 'reps' },
+    { nombre: 'Dead Hang Hold', unidad: 'tiempo' },
+    { nombre: 'L-Sit Hold', unidad: 'tiempo' },
+    { nombre: 'T2B unbroken', unidad: 'reps' },
+    { nombre: '100 C2B', unidad: 'tiempo' }
+  ]},
+  { titulo: 'Motor', unidad: 'tiempo', items: [ '2 km Row', '5 km Run' ]}
+];
+
+function rmKey(nombre) { return 'pr_' + nombre.replace(/[^A-Za-z0-9]+/g, '_'); }
+
+function renderRM() {
+  const panel = document.getElementById('rm-panel');
+  if (!panel) return;
+  panel.innerHTML = RM_GRUPOS.map(g => `
+    <div class="rm-group-title">${g.titulo}</div>
+    ${g.items.map(it => {
+      const nombre = typeof it === 'string' ? it : it.nombre;
+      const unidad = typeof it === 'string' ? g.unidad : it.unidad;
+      const esNum = unidad === 'kg' || unidad === 'reps';
+      return `
+        <div class="rm-row" data-key="${rmKey(nombre)}">
+          <div class="rm-row-name">${nombre}<span class="rm-row-unit">${unidad}</span></div>
+          <input type="${esNum ? 'number' : 'text'}" ${esNum ? 'step="0.5" min="0"' : ''}
+            class="rm-val" placeholder="${unidad === 'tiempo' ? '0:00' : '—'}">
+          <input type="text" class="rm-date" placeholder="fecha">
+        </div>`;
+    }).join('')}
+  `).join('') + `
+    <div class="rm-foot">
+      <button type="button" onclick="borrarRM()">borrar todo el registro</button>
+    </div>`;
+
+  panel.querySelectorAll('.rm-row').forEach(row => {
+    const key = row.dataset.key;
+    const val = row.querySelector('.rm-val');
+    const fecha = row.querySelector('.rm-date');
+    let guardado = {};
+    try { guardado = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+    if (guardado.v) { val.value = guardado.v; row.classList.add('saved'); }
+    if (guardado.f) fecha.value = guardado.f;
+
+    const guardar = () => {
+      const dato = { v: val.value.trim(), f: fecha.value.trim() };
+      try {
+        if (dato.v || dato.f) { localStorage.setItem(key, JSON.stringify(dato)); }
+        else { localStorage.removeItem(key); }
+      } catch (e) {}
+      row.classList.toggle('saved', !!dato.v);
+    };
+    val.addEventListener('input', guardar);
+    fecha.addEventListener('input', guardar);
+  });
+}
+
+function borrarRM() {
+  if (!confirm('¿Borrar todas las marcas registradas?')) return;
+  RM_GRUPOS.forEach(g => g.items.forEach(it => {
+    const nombre = typeof it === 'string' ? it : it.nombre;
+    try { localStorage.removeItem(rmKey(nombre)); } catch (e) {}
+  }));
+  renderRM();
+}
 let activePlan = null;
 
 // Estado por plan — cada uno arranca en su último ciclo y última semana cargados
@@ -1754,6 +1853,28 @@ function render() {
 
 // ── Switch entre planes (2T / BWP) — ambos usan el mismo motor ──
 function switchPlan(plan) {
+  const rmRoot = document.getElementById('rm-root');
+  const bwpRootEl = document.getElementById('bwp-root');
+
+  // Pestaña RM: no es un plan con días, es el registro de marcas
+  if (plan === 'rm') {
+    if (activePlan && planState[activePlan]) {
+      planState[activePlan] = { mes: activeMes, sem: activeSem, day: activeDay };
+    }
+    activePlan = 'rm';
+    document.querySelectorAll('.plan-tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-rm').classList.add('active');
+    if (bwpRootEl) bwpRootEl.style.display = 'none';
+    if (rmRoot) rmRoot.style.display = 'block';
+    const h1 = document.getElementById('plan-title-main');
+    const sub = document.getElementById('plan-subtitle');
+    if (h1) h1.textContent = 'RM';
+    if (sub) sub.textContent = 'Registro de marcas personales';
+    renderRM();
+    return;
+  }
+  if (rmRoot) rmRoot.style.display = 'none';
+
   if (!PLANES[plan]) return;
 
   // Guardar estado del plan actual antes de cambiar
